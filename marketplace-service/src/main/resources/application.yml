@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: lynkhub-finance
+  datasource:
+    url: jdbc:h2:mem:marketplace;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ''
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+  h2:
+    console:
+      enabled: true
+
+server:
+  port: 8082
+
+# Lynk Hub 10% Platform Commission: Platform_Share = Total * 0.10, Creator receives 90%
+commission:
+  rate: 0.10
+
+# Django API URL for skill badge verification
+lynk:
+  django:
+    api:
+      url: http://localhost:8000/api
